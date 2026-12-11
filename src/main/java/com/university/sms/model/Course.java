@@ -9,18 +9,16 @@ public class Course {
  private int credits;
  private Long instructorId;
 
- // Constructor
  public Course(long id, String courseCode, String title,
                int credits, Long instructorId) {
 
   this.id = id;
-  this.courseCode = courseCode;
-  this.title = title;
+  setCourseCode(courseCode);
+  setTitle(title);
   setCredits(credits);
   this.instructorId = instructorId;
  }
 
- // Getters and Setters
  public long getId() {
   return id;
  }
@@ -34,6 +32,9 @@ public class Course {
  }
 
  public void setCourseCode(String courseCode) {
+  if (courseCode == null || courseCode.isBlank()) {
+   throw new IllegalArgumentException("Course code cannot be empty.");
+  }
   this.courseCode = courseCode;
  }
 
@@ -42,6 +43,9 @@ public class Course {
  }
 
  public void setTitle(String title) {
+  if (title == null || title.isBlank()) {
+   throw new IllegalArgumentException("Course title cannot be empty.");
+  }
   this.title = title;
  }
 
@@ -50,13 +54,9 @@ public class Course {
  }
 
  public void setCredits(int credits) {
-
   if (credits < 1 || credits > 10) {
-   throw new IllegalArgumentException(
-           "Credits must be from 1 to 10."
-   );
+   throw new IllegalArgumentException("Credits must be from 1 to 10.");
   }
-
   this.credits = credits;
  }
 
@@ -68,13 +68,19 @@ public class Course {
   this.instructorId = instructorId;
  }
 
- // toString method
  @Override
  public String toString() {
+  String instructor;
+
+  if (instructorId == null) {
+   instructor = "Unassigned";
+  } else {
+   instructor = String.valueOf(instructorId);
+  }
+
   return id + " | " + courseCode
           + " | " + title
           + " | " + credits + " credits"
-          + " | Instructor: "
-          + (instructorId == null ? "Unassigned" : instructorId);
+          + " | Instructor: " + instructor;
  }
 }
