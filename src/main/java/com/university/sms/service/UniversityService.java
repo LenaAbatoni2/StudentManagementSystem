@@ -28,13 +28,13 @@ public class UniversityService {
 
   Student student;
 
-  if ("G".equalsIgnoreCase(type)) {
-   student = new GraduateStudent(
-           0, firstName, lastName, email, gpa
-   );
+  if (type.equalsIgnoreCase("G")) {
+   student = new GraduateStudent(0, firstName, lastName, email, gpa);
+  } else if (type.equalsIgnoreCase("U")) {
+   student = new UndergraduateStudent(0, firstName, lastName, email, gpa);
   } else {
-   student = new UndergraduateStudent(
-           0, firstName, lastName, email, gpa
+   throw new IllegalArgumentException(
+           "Student type must be U or G."
    );
   }
 
