@@ -70,4 +70,4 @@ Open a Pull Request on GitHub from `feature/student-management` into `main`, rev
 - Instructor assignment is stored as `courses.instructor_id`; add the instructor before creating a course that references that instructor.
 - This is an educational console project, not a production student information system.
 
-Project status: Developed by Team B
+Project status: Student Management System development in progress.
